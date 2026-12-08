@@ -24,9 +24,9 @@ print(cur.fetchone())
 conn.close()
 ```
 
-## Extensions
+## Features
 
-`sqlean.py` contains essential SQLite extensions:
+`sqlean.py` adds extensions from the Sqlean project:
 
 - [crypto](https://github.com/nalgeon/sqlean/blob/main/docs/crypto.md): Hashing, encoding and decoding data
 - [define](https://github.com/nalgeon/sqlean/blob/main/docs/define.md): User-defined functions and dynamic SQL
@@ -40,6 +40,27 @@ conn.close()
 - [time](https://github.com/nalgeon/sqlean/blob/main/docs/time.md): High-precision date/time
 - [uuid](https://github.com/nalgeon/sqlean/blob/main/docs/uuid.md): Universally Unique IDentifiers
 - [vsv](https://github.com/nalgeon/sqlean/blob/main/docs/vsv.md): CSV files as virtual tables
+
+It also comes with SQLite's own extensions (always enabled):
+
+- [dbpage](https://sqlite.org/dbpage.html): Raw access to database pages
+- [dbstat](https://sqlite.org/dbstat.html): Disk usage statistics for tables and indexes
+- [fts4](https://sqlite.org/fts3.html): Full-text search (legacy)
+- [fts5](https://sqlite.org/fts5.html): Full-text search
+- [geopoly](https://sqlite.org/geopoly.html): Polygon geometry functions
+- [json](https://sqlite.org/json1.html): JSON functions
+- [math](https://sqlite.org/lang_mathfunc.html): Built-in math functions
+- [rtree](https://sqlite.org/rtree.html): R\*Tree spatial index
+- [stmt](https://sqlite.org/stmt.html): Prepared statements as a virtual table
+
+And is built with these SQLite options:
+
+- [ENABLE_STAT4](https://sqlite.org/compile.html#enable_stat4): Better query plans using index statistics from `ANALYZE`
+- [ENABLE_EXPLAIN_COMMENTS](https://sqlite.org/compile.html#enable_explain_comments): Comments in `EXPLAIN` output
+- [LIKE_DOESNT_MATCH_BLOBS](https://sqlite.org/compile.html#like_doesnt_match_blobs): `LIKE` and `GLOB` never match BLOB values
+- [MAX_VARIABLE_NUMBER](https://sqlite.org/limits.html#max_variable_number): Up to 250,000 parameters per query
+- [MAX_MMAP_SIZE](https://sqlite.org/compile.html#max_mmap_size): Memory-mapped I/O up to 1 TB
+- [USE_URI](https://sqlite.org/uri.html): URI filenames enabled by default
 
 ## Installation
 
